@@ -13,7 +13,7 @@ import { ProductsComponent } from './components/products/products.component';
 import { CategoriesComponent } from './components/categories/categories.component';
 import { BrandsComponent } from './components/brands/brands.component';
 import { NotfoundComponent } from './components/notfound/notfound.component';
-import {  ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, NgForm, ReactiveFormsModule } from '@angular/forms';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { ForgetPasswordComponent } from './components/forget-password/forget-password.component';
 import { VerifyCodeComponent } from './components/verify-code/verify-code.component';
@@ -33,6 +33,15 @@ import { AllordersComponent } from './components/allorders/allorders.component';
 import { UserprofileComponent } from './components/userprofile/userprofile.component';
 import { UpdateUserInfoComponent } from './components/update-user-info/update-user-info.component';
 import { UpdateUserPasswordComponent } from './components/update-user-password/update-user-password.component';
+import { AddEGPPipe } from './pipes/add-egp.pipe';
+import { SliceTitlePipe } from './pipes/slice-title.pipe';
+import { SearchPipe } from './pipes/search.pipe';
+import { SpecificCategoryComponent } from './components/specific-category/specific-category.component';
+
+import { BrandProductsComponent } from './components/brand-products/brand-products.component';
+import { WishlistComponent } from './components/wishlist/wishlist.component';
+
+
 
 
 
@@ -60,11 +69,19 @@ import { UpdateUserPasswordComponent } from './components/update-user-password/u
     AllordersComponent,
     UserprofileComponent,
     UpdateUserInfoComponent,
-    UpdateUserPasswordComponent
+    UpdateUserPasswordComponent,
+    AddEGPPipe,
+    SliceTitlePipe,
+    SearchPipe,
+    SpecificCategoryComponent,
+    BrandProductsComponent,
+    WishlistComponent,
+  
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
+    FormsModule,
     ReactiveFormsModule,
     BrowserAnimationsModule,
     CarouselModule,

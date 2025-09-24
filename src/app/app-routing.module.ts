@@ -1,3 +1,4 @@
+import { BrandProductsComponent } from './components/brand-products/brand-products.component';
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from './components/home/home.component';
@@ -20,14 +21,18 @@ import { AllordersComponent } from './components/allorders/allorders.component';
 import { UserprofileComponent } from './components/userprofile/userprofile.component';
 import { UpdateUserPasswordComponent } from './components/update-user-password/update-user-password.component';
 import { UpdateUserInfoComponent } from './components/update-user-info/update-user-info.component';
+import { SpecificCategoryComponent } from './components/specific-category/specific-category.component';
+import { WishlistComponent } from './components/wishlist/wishlist.component';
 
 const routes: Routes = [
 
   {path:"" , redirectTo:"home" , pathMatch:'full'},
   {path:"home" , canActivate :[authGuard],component:HomeComponent ,title:"Home Page"},
   {path:"brands" ,canActivate :[authGuard], component:BrandsComponent , title:"Brands Page"},
+  {path:"brand-products/:brandId" ,canActivate :[authGuard], component:BrandProductsComponent , title:"Brand Products Page"},
   {path:"products" ,canActivate :[authGuard], component:ProductsComponent , title:"Products page"},
   {path:"categories" ,canActivate :[authGuard], component:CategoriesComponent , title:"Categories page"},
+  {path:"specefic-category/:specificCategoryId" ,canActivate :[authGuard], component:SpecificCategoryComponent , title:"specificcategory page"},
   {path:"userprofile" ,canActivate :[authGuard], component:UserprofileComponent , title:"profile page",
     children:
     [
@@ -40,10 +45,11 @@ const routes: Routes = [
   },
   {path:"allorders" ,canActivate :[authGuard], component:AllordersComponent , title:"allorders page"},
   {path:"cart" , canActivate :[authGuard],component:CartComponent , title:"Cart Page"},
+  {path:"wishlist" , canActivate :[authGuard],component:WishlistComponent , title:"wishlist Page"},
   {path:"product-details/:id" ,canActivate:[authGuard] , component:ProductDetailsComponent},
   {path:"shiping-address/:cartId/:paymentType" ,canActivate:[authGuard] , component:ShipingAddressComponent},
-  {path:"login"   , canDeactivate:[confirmSavingFormsGuard] , canActivate:[noAuthGuard], component:LoginComponent , title:"Login page"},
-  {path:"register" , canDeactivate:[confirmSavingFormsGuard]  ,canActivate:[noAuthGuard], component:SignUpComponent, title:"Register page"},
+  {path:"login"    , canActivate:[noAuthGuard], component:LoginComponent , title:"Login page"},
+  {path:"register"   ,canActivate:[noAuthGuard], component:SignUpComponent, title:"Register page"},
   {path:"forget-password" ,canActivate:[noAuthGuard],  component:ForgetPasswordComponent},
   {path:"verify-code" ,canActivate:[noAuthGuard], component:VerifyCodeComponent},
   {path:"reset-password" ,canActivate:[noAuthGuard], component:ResetPasswordComponent},

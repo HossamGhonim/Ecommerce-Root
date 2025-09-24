@@ -1,0 +1,34 @@
+
+.product div#buttoms
+{
+    
+    transition: transform 1s , opacity 1s;
+    transform: translateY(100%);
+    opacity: 0;
+}
+.product:hover div#buttoms
+{
+    opacity: 1;
+    transform: translateY(0%);
+
+}
+#wishList{
+    color:  #74C0FC;
+    transition: color 0.5s ease-in-out;
+   
+}
+#wishList:hover{
+    color: rgb(245, 70, 70);
+}
+
+button#w-btn{
+    border: none;
+    outline: none;
+    background-color: transparent;
+}
+/* button#w-btn i{
+    color: rgb(185, 177, 177);
+}
+button#w-btn.mywish i{
+    color: rgb(245, 70, 70);
+} */

@@ -1,7 +1,10 @@
  <div class="container p-4 ">
   <app-main-slider></app-main-slider>
+  
   <app-categories-slider></app-categories-slider>
+  <p class="fs-2 fw-medium text-capitalize mt-3">all popular products :</p>
   <div class="row row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-3 mt-3">
+    
     @if (productsList!=undefined) {
       @for (product of productsList.slice(0,20); track $index) 
     {

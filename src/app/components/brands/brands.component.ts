@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { ProductsService } from '../../services/products.service';
 import { Subscription } from 'rxjs';
 import { Brand } from '../../interfaces/brand';
+import { BrandsService } from '../../services/brands.service';
 
 @Component({
   selector: 'app-brands',
@@ -9,7 +9,7 @@ import { Brand } from '../../interfaces/brand';
   styleUrl: './brands.component.css'
 })
 export class BrandsComponent implements OnInit , OnDestroy {
-  constructor(private productService:ProductsService){}
+  constructor(private brandsService:BrandsService){}
 
 
   getAllBrandsSubscription!:Subscription
@@ -17,9 +17,11 @@ export class BrandsComponent implements OnInit , OnDestroy {
 
 
   ngOnInit(): void {
-     this.getAllBrandsSubscription = this.productService.getAllBrands().subscribe({
+     this.getAllBrandsSubscription = this.brandsService.getAllBrands().subscribe({
       next:(response)=>{
         this.allBrandsList = response.data
+        console.log(this.allBrandsList);
+        
       }
     })
   }

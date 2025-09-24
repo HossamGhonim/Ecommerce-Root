@@ -1,7 +1,7 @@
 <main>
   <nav class="navbar navbar-expand-lg bg-body-secondary">
     <div class="container">
-      <a class="navbar-brand cursor-pointer">
+      <a routerLink="/home" class="navbar-brand cursor-pointer">
         <img src="Assets/images/freshcart-logo.svg" alt="" />
       </a>
       <button
@@ -36,6 +36,7 @@
               >Products</a
             >
           </li>
+     
           <li class="nav-item">
             <a
               class="nav-link"
@@ -57,7 +58,7 @@
         @if (loggedInUserName!= null) {
         <div class="userName rounded-1 p-2">
          <a routerLink="userprofile">
-           <span class="text-uppercase me-1">welcome</span>
+           <span class="text-uppercase me-1">Hi,</span>
           <span class="text-main text-uppercase fw-medium">{{
             loggedInUserName
           }}</span>
@@ -80,13 +81,19 @@
             @if (isLoggedInUser == true) {
             <li><a (click)="logout()" routerLink="">SignOut</a></li>
             <li>
-              <a routerLink="/cart" class=" cart-icon position-relative cursor-pointer">
+              <a routerLink="cart" class=" cart-icon position-relative cursor-pointer">
                 <i class="fa-solid fa-cart-shopping fa-lg"></i>
                 <span
                   class="position-absolute    badge rounded-pill bg-danger font-sm "
                 >
                   {{userCartItemsNumbers}}
                 </span>
+              </a>
+            </li>
+            <li>
+              <a id="wishlist-icon" routerLink="wishlist" class=" position-relative cursor-pointer">
+                <i class="fa-regular fa-heart fa-xl" style="color:  #74C0FC;"></i>
+                <span class="position-absolute badge rounded-pill bg-danger font-sm">{{userwishlistItemsNum}}</span>
               </a>
             </li>
             } @else {

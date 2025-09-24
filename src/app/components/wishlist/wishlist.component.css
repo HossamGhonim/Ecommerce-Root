@@ -1,0 +1,13 @@
+button.delete:hover{
+    background-color: #0DCAF0!important;
+    border: none !important;
+}
+
+button.delete:hover  i ,
+button.delete:hover span{
+    
+    color: white !important;
+}
+#addTocartBtn:hover{
+    color: white !important;
+}

@@ -1,0 +1,24 @@
+<div class="container p-5">
+@if (categoryProductsList!=undefined) {
+ @if (categoryProductsList.length>0 ) {
+     
+       <h4 class="my-5 text-main text-capitalize ">all {{categoryProductsList[0].category.name}} category products:</h4>
+     
+  <div class="row g-4">
+    @for (product of categoryProductsList; track product._id) {
+    <div class="col-md-3">
+      <app-product [product]="product"></app-product>
+    </div>
+
+    }
+  </div>
+
+  }
+   @else if( categoryProductsList.length==0  ) {
+    <p class="mt-5 text-center fs-3 text-body-tertiary text-capitalize">there is no products for this category</p>
+  }
+}
+@else {
+  <p class="text-danger p-4 fs-4">{{errorMSg}}</p>
+}
+</div>

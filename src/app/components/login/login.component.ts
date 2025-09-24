@@ -1,3 +1,4 @@
+import { WishlistService } from './../../services/wishlist.service';
 import { AuthService } from './../../services/auth.service';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
@@ -12,8 +13,9 @@ import { CartService } from '../../services/cart.service';
   templateUrl: './login.component.html',
   styleUrl: './login.component.css'
 })
-export class LoginComponent implements OnDestroy  {
-  constructor(private authService: AuthService, private router: Router , private cartService:CartService) { }
+export class LoginComponent implements OnDestroy , OnInit {
+  constructor(private authService: AuthService, private router: Router , private cartService:CartService ,private wishlistService:WishlistService ) { }
+ 
  isSubmited :boolean= false
   responseErrorMsg = ""
   isLoading = false
@@ -25,7 +27,9 @@ export class LoginComponent implements OnDestroy  {
   })
 
 
-
+ ngOnInit(): void {
+    this.wishlistService.getWishlistProductsIds()
+  }
 
 
  isDirtyForm():boolean{
@@ -43,6 +47,8 @@ export class LoginComponent implements OnDestroy  {
           localStorage.setItem("applicationtoken", response.token)
           this.authService.userNameSubject.next(response.user.name)
           this.cartService.getUpdatedCartItemsNumbers()
+          this.wishlistService.getWishlistItemsNumber()
+
           
           this.isSubmited=true
           this.authService.isLoggedIn.next(true)

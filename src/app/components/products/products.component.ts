@@ -12,7 +12,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 export class ProductsComponent  implements OnInit , OnDestroy{
   constructor(private productService:ProductsService){}
 
-
+  searchTerm!:string
   allProductsList!:Product[]
   getAllProductsSubscription!:Subscription  
 

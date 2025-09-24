@@ -22,7 +22,7 @@ export class CategoriesComponent implements OnInit  {
       next:(response)=>{
         console.log(response);
         this.categoriesList = response.data
-        console.log("categ" + this.categoriesList);
+        
         
       },
       error:(err)=>{

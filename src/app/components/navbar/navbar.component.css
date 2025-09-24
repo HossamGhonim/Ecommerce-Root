@@ -1,5 +1,5 @@
 .userName{
-    border: 1px solid #0aad0a;
+    border: 1px solid #0DCAF0;
 
 }
 .font-sm{
@@ -7,5 +7,10 @@
 }
 .cart-icon span{
     top: -50%;
-    left: 90%;
+    left: 85%;
+
+}
+#wishlist-icon span{
+     top: -50%;
+    left: 85%;
 }

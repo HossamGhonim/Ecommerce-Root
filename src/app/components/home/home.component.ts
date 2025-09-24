@@ -5,6 +5,7 @@ import { CartService } from '../../services/cart.service';
 import { jwtDecode } from 'jwt-decode';
 import { AuthService } from '../../services/auth.service';
 import { DecodedToken } from '../../interfaces/decoded-token';
+import { WishlistService } from '../../services/wishlist.service';
 
 @Component({
   selector: 'app-home',
@@ -15,16 +16,12 @@ export class HomeComponent implements OnInit {
 
   productsService = inject(ProductsService)
   authService = inject(AuthService)
+  wishlistService = inject(WishlistService)
 
   productsList!:Product[]
 
 
   ngOnInit(): void {
-
-    try {
-     
-      
-      
       this.productsService.getAllProducts().subscribe({
         next:(response)=>{
          
@@ -36,17 +33,21 @@ export class HomeComponent implements OnInit {
         },  
       })
 
+      this.wishlistService.GetLoggedUserWishlist().subscribe({
+        next:(response)=>{
+        console.log(  response.data.map((curr: any)=>{return curr.id}));
+        
+          // this.wishlistService.WishListProductsIdsSubj.next(response.data.map((curr: any)=>{return curr.id})) 
+        }
+      })
+
 
     } 
-    catch (error) 
-    {
-      console.log(error);
-      
-    }
+   
 
     
    
-  }
+ 
   
  
 }

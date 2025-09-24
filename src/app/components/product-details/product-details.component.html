@@ -1,7 +1,8 @@
 <div class="container p-5">
-  <div class="row p-3">
+@if (productDetails != undefined) {
+    <div class="row p-3">
     <div class="col-md-4 ">
-      <div class="inner border-1 ">
+      <div >
         <owl-carousel-o [options]="customOptions">
           @for (image of productDetails!.images; track $index) {
           <ng-template carouselSlide >
@@ -36,4 +37,5 @@
       </div>
     </div>
   </div>
+}
 </div>

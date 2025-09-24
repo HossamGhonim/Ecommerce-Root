@@ -10,13 +10,14 @@ import { Subscription } from 'rxjs';
 })
 export class CartComponent implements OnInit , OnDestroy{
 
+  cartServices= inject(CartService)
+  
   cartQuantity!:number
   cartDetails:CartResponse | null = null 
   ClearCartSubscription!:Subscription
   updateCartProductQuantitySubscription!:Subscription
   DeleteProductFromCartSubscription!:Subscription
   getLoggedUserCartSubscription!:Subscription
-  cartServices= inject(CartService)
   
     ngOnInit(): void {
       this.getLoggedUserCartSubscription = this.cartServices.getLoggedUserCart().subscribe({
@@ -27,7 +28,7 @@ export class CartComponent implements OnInit , OnDestroy{
         }
       })
   }
-
+  //? ========= ? fun for  dleating products from my cart ? ===========
   handleDeleteProductFromCart(id:string)
   {
    this.DeleteProductFromCartSubscription = this.cartServices.removeSpecificCartItem(id).subscribe({
@@ -39,7 +40,7 @@ export class CartComponent implements OnInit , OnDestroy{
       }
     })
   }
-
+   //? ========= ? update number of every product in my cart ? ===========
   handleQuantityUpdated(id:string ,count:number)
    {
       this.updateCartProductQuantitySubscription = this.cartServices.updateCartProductQuantity(id ,count).subscribe({
@@ -50,7 +51,7 @@ export class CartComponent implements OnInit , OnDestroy{
         }
       })
   }
-
+  // ?=>================== ? claer cart function ? ========================
   handleClearCart()
   {
     this.ClearCartSubscription=this.cartServices.clearUserCart().subscribe({
@@ -65,18 +66,18 @@ export class CartComponent implements OnInit , OnDestroy{
 
 
   ngOnDestroy(): void {
-    if (this.ClearCartSubscription!=undefined) {
-      this.ClearCartSubscription.unsubscribe()
-    }
-    if ( this.updateCartProductQuantitySubscription!=undefined) {
-      this.updateCartProductQuantitySubscription.unsubscribe()
-    }
-    if (this.DeleteProductFromCartSubscription!=undefined) {
-      this.DeleteProductFromCartSubscription.unsubscribe()
-    }
-    if (this.getLoggedUserCartSubscription!=undefined) {
-       this.getLoggedUserCartSubscription.unsubscribe()
-    }
+    
+      this.ClearCartSubscription?.unsubscribe()
+    
+    
+      this.updateCartProductQuantitySubscription?.unsubscribe()
+    
+   
+      this.DeleteProductFromCartSubscription?.unsubscribe()
+    
+   
+       this.getLoggedUserCartSubscription?.unsubscribe()
+    
       
      
       

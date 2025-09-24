@@ -14,8 +14,8 @@ export class CategoriesService {
     return this.httpClient.get("https://ecommerce.routemisr.com/api/v1/categories")
   }
 
-  getSpecificCategory(id:string):Observable<any>
+  getCategoryProducts(id:string):Observable<any>
   {
-    return this.httpClient.get(`https://ecommerce.routemisr.com/api/v1/categories/${id}`)
+    return this.httpClient.get(`https://ecommerce.routemisr.com/api/v1/products?category=${id}`)
   }
 }

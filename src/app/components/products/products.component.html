@@ -1,6 +1,8 @@
+
 <div class="container p-5">
+    <input type="search" placeholder="please enter product name" class="form-control my-5 "[(ngModel)]="searchTerm">
     <div class="row row-cols-md-2 row-cols-md-3 row-cols-lg-4 g-4">
-     @for (product of allProductsList; track product._id ) {
+     @for (product of (allProductsList|searchProduct:searchTerm); track product._id ) {
 
         <div class="col">
          <app-product [product]="product"></app-product>
